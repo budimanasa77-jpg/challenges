@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neural Network AI Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7fa;
+      color: #333;
+    }
+
+    header {
+      background-color: #1e1e2f;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .panel {
+      flex: 1;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 5px;
+      background-color: #4a90e2;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #357ab8;
+    }
+
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    canvas {
+      width: 100%;
+      height: 300px;
+      border: 1px solid #ddd;
+      margin-top: 10px;
+    }
+
+    #log {
+      max-height: 150px;
+      overflow-y: auto;
+      background: #f0f0f0;
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Neural Network AI Dashboard</h1>
+  </header>
+
+  <div class="container">
+    <!-- Left Panel: Controls -->
+    <div class="panel">
+      <h2>Controls</h2>
+      <label>Training Data:</label>
+      <textarea id="trainingData" rows="5" placeholder="Input JSON training data..."></textarea>
+
+      <button onclick="trainModel()">Train Model</button>
+      <button onclick="predict()">Predict</button>
+      <button onclick="visualize()">Visualize Model</button>
+
+      <h3>Input for Prediction:</h3>
+      <input type="text" id="inputData" placeholder="e.g. [1, 0, 1]" />
+    </div>
+
+    <!-- Right Panel: Output -->
+    <div class="panel">
+      <h2>Output</h2>
+      <div id="log">Logs will appear here...</div>
+      <canvas id="chart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    function log(message) {
+      const logDiv = document.getElementById("log");
+      logDiv.innerHTML += `<div>> ${message}</div>`;
+      logDiv.scrollTop = logDiv.scrollHeight;
+    }
+
+    function trainModel() {
+      const data = document.getElementById("trainingData").value;
+      log("Training started...");
+      try {
+        const parsed = JSON.parse(data);
+        // Placeholder: Connect to backend or TensorFlow.js
+        setTimeout(() => {
+          log("Training completed with dummy data.");
+        }, 1000);
+      } catch (e) {
+        log("Invalid JSON training data.");
+      }
+    }
+
+    function predict() {
+      const input = document.getElementById("inputData").value;
+      log(`Predicting with input: ${input}`);
+      // Placeholder prediction
+      setTimeout(() => {
+        const output = Math.random().toFixed(3);
+        log(`Prediction Output: ${output}`);
+      }, 500);
+    }
+
+    function visualize() {
+      log("Visualizing model...");
+      const canvas = document.getElementById("chart");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Dummy visual: draw some bars
+      const dummyWeights = [0.2, 0.5, 0.9, 0.4, 0.7];
+      dummyWeights.forEach((w, i) => {
+        ctx.fillStyle = "#4a90e2";
+        ctx.fillRect(i * 60 + 20, canvas.height - w * 250, 40, w * 250);
+      });
+
+      log("Visualization complete.");
+    }
+  </script>
+
+</body>
+</html>
